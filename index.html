@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Túi Mù - Kho Tài Khoản Game & Bóc Túi Mù</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Thư viện hiệu ứng pháo hoa (Canvas Confetti) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f4f5f7;
+            --card-bg: #ffffff;
+            --primary-orange: #ff5722;
+            --orange-gradient: linear-gradient(135deg, #ff7043, #ff3d00);
+            --green-gradient: linear-gradient(135deg, #00c853, #00e676);
+            --purple-gradient: linear-gradient(135deg, #8e24aa, #4a148c);
+            --gold-gradient: linear-gradient(135deg, #ffb300, #ff6f00);
+            --text-dark: #222222;
+            --text-gray: #666666;
+            --border-color: #e5e5e5;
+            --input-bg: #f2f4f7;
+            --green-text: #00b14f;
+            --header-bg: #ffffff;
+            --modal-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-dark: #f4f5f7;
+            --text-gray: #b0b0b0;
+            --border-color: #333333;
+            --input-bg: #2a2a2a;
+            --header-bg: #1a1a1a;
+            --modal-bg: #1e1e1e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding-bottom: 20px;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .announcement-bar {
+            background-color: #b33900;
+            color: #ffcc80;
+            font-size: 13px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        header {
+            background: var(--header-bg);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+        .logo i { color: var(--primary-orange); font-size: 22px; }
+
+        .menu-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 12px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #2c0b30, #15031a);
+            color: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .tag-opening {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .hero-title span { color: #ff7043; }
+
+        .hero-desc {
+            font-size: 12px;
+            color: #b0a8b9;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .hero-actions { display: flex; gap: 10px; }
+
+        .btn-action {
+            flex: 1;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-orange {
+            background: var(--orange-gradient);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+        }
+
+        .btn-dark {
+            background: #25122b;
+            color: #fff;
+            border: 1px solid #4a2854;
+        }
+
+        .feature-card {
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .feature-card.green { background: linear-gradient(135deg, #0d4736, #05241b); }
+        .feature-card.purple { background: linear-gradient(135deg, #240c36, #10031a); }
+
+        .card-icon {
+            font-size: 22px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-info h3 { font-size: 15px; font-weight: bold; }
+        .card-info p { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 18px 0 10px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .section-header i { color: #ff3d00; }
+
+        /* --- NÂNG CẤP KHU VỰC BÓC TÚI MÙ LÊN HÀNG ĐẦU --- */
+        .blind-box-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .box-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 14px;
+            border: 2px solid #ff7043;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(255, 112, 67, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 112, 67, 0.3);
+        }
+
+        .box-card.vip {
+            border: 2px solid #ffb300;
+            background: linear-gradient(180deg, var(--card-bg) 0%, rgba(255, 179, 0, 0.05) 100%);
+        }
+
+        .badge-hot {
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            background: #e53935;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(229, 57, 53, 0.4);
+            animation: pulseHot 1.5s infinite;
+        }
+
+        @keyframes pulseHot {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .badge-vip {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: var(--gold-gradient);
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .box-icon {
+            font-size: 42px;
+            margin: 10px 0;
+            color: #ff7043;
+            animation: boxFloat 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes boxFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .box-card.vip .box-icon { color: #ffb300; }
+
+        .box-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .box-price {
+            font-size: 15px;
+            font-weight: 900;
+            color: #ff3d00;
+            margin-bottom: 10px;
+        }
+
+        .btn-open-box {
+            width: 100%;
+            padding: 10px;
+            background: var(--orange-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(255, 87, 34, 0.3);
+        }
+
+        .box-card.vip .btn-open-box {
+            background: var(--gold-gradient);
+            box-shadow: 0 3px 8px rgba(255, 179, 0, 0.4);
+        }
+
+        .cskh-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .cskh-banner i { font-size: 20px; color: #4f46e5; }
+
+        .minigame-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 15px auto;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 24px solid #e53935;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        #wheelCanvas, #diamondWheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-spin {
+            background: var(--gold-gradient);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 800;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 111, 0, 0.4);
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .pots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .pot-item {
+            background: var(--input-bg);
+            border: 2px dashed #d97706;
+            border-radius: 10px;
+            padding: 15px 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .pot-item:active { transform: scale(0.95); }
+        .pot-item i { font-size: 32px; color: #8d6e63; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .flip-card-item {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 20px 10px;
+            cursor: pointer;
+            border: 2px solid #38bdf8;
+            font-weight: bold;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 100%; max-width: 480px;
+            height: 100%;
+            background: var(--modal-bg);
+            color: var(--text-dark);
+            z-index: 999;
+            transition: right 0.3s ease;
+            padding: 15px;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .side-menu.active { right: 0; }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .menu-close-btn {
+            background: var(--input-bg);
+            color: var(--text-dark);
+            border: none;
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-items { display: flex; flex-direction: column; gap: 6px; }
+
+        .menu-item {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .menu-item.active { background: rgba(255, 87, 34, 0.1); color: #ff5722; }
+
+        .menu-auth-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-menu-login {
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-menu-register {
+            background: var(--orange-gradient);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(255,87,34,0.3);
+        }
+
+        .user-menu-section {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .user-menu-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .user-menu-row-left { display: flex; align-items: center; gap: 12px; }
+        .user-menu-row-left i { font-size: 16px; width: 20px; text-align: center; }
+
+        .balance-value { color: var(--green-text); font-weight: bold; font-size: 15px; }
+        .btn-logout-row { color: #ff5722; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: var(--modal-bg);
+            color: var(--text-dark);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .modal-title-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .close-icon-btn {
+            background: var(--input-bg);
+            color: var(--text-dark);
+            border: none;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            margin-top: 12px;
+        }
+
+        .carrier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .carrier-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            background: var(--card-bg);
+            color: var(--text-dark);
+        }
+
+        .carrier-item.selected {
+            border-color: #ff5722;
+            color: #ff5722;
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 10px;
+            text-align: center;
+            background: var(--input-bg);
+            cursor: pointer;
+        }
+
+        .price-item.selected {
+            border-color: #ff5722;
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        .price-value { font-weight: 800; font-size: 14px; color: var(--text-dark); }
+        .price-discount { font-size: 11px; color: #00b14f; margin-top: 2px; font-weight: 600; }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-card-submit {
+            width: 100%;
+            padding: 13px;
+            background: #ff5722;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+        }
+
+        .recharge-option-box {
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .recharge-option-box.atm { background: linear-gradient(135deg, #0f382c, #071f18); }
+        .recharge-option-box.card { background: linear-gradient(135deg, #1c0e2b, #0e0517); }
+
+        .bank-card-container {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .qr-code-img {
+            width: 110px; height: 110px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            padding: 4px;
+        }
+
+        .admin-section {
+            background: rgba(255, 248, 225, 0.1);
+            border: 1px solid #ffe082;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-dark);
+        }
+
+        .admin-table th, .admin-table td {
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            text-align: left;
+        }
+
+        .admin-table th { background-color: var(--input-bg); }
+
+        .btn-approve {
+            background: #00b14f;
+            color: #fff;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .user-status {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--green-text);
+            background: rgba(0, 200, 83, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .result-box { text-align: center; padding: 10px; }
+
+        .result-box i { font-size: 55px; color: #ffb300; margin-bottom: 10px; }
+
+        .acc-info-box {
+            background: var(--input-bg);
+            border: 1px dashed #ff5722;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .btn-copy {
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .history-table-container {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .fire-text {
+            background: linear-gradient(180deg, #ffeb3b 0%, #ff5722 50%, #d50000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(255, 87, 34, 0.6));
+            animation: fireGlow 1.5s ease-in-out infinite alternate;
+            font-weight: 900;
+        }
+
+        @keyframes fireGlow {
+            0% { filter: drop-shadow(0 0 2px #ff5722) drop-shadow(0 0 6px #ff9800); }
+            100% { filter: drop-shadow(0 0 6px #ffeb3b) drop-shadow(0 0 12px #f44336); }
+        }
+
+        .fire-effect-banner { position: relative; }
+        .fire-effect-banner::after {
+            content: "🔥 🔥 🔥";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            letter-spacing: 5px;
+            animation: flameFloat 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameFloat {
+            0% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(-3px); }
+        }
+
+        .system-popup-card {
+            background: linear-gradient(135deg, #1e052d, #3b0a54);
+            border: 2px solid #ffb300;
+            color: #fff;
+            text-align: center;
+            border-radius: 16px;
+            padding: 22px 18px;
+            box-shadow: 0 0 25px rgba(255, 179, 0, 0.5);
+        }
+
+        .system-popup-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .system-popup-body {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px dashed #ffb300;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .btn-close-1h {
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(229, 57, 53, 0.4);
+        }
+
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: var(--orange-gradient);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.5);
+            cursor: pointer;
+            z-index: 990;
+            transition: transform 0.2s;
+        }
+
+        .chat-widget-btn:hover { transform: scale(1.1); }
+
+        .chat-box-container {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            width: 320px;
+            height: 420px;
+            background: var(--modal-bg);
+            color: var(--text-dark);
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+            z-index: 991;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #15031a, #2c0b30);
+            color: #fff;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            background: var(--input-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .msg-bubble {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .msg-bubble.user {
+            background: #ff5722;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .msg-bubble.admin, .msg-bubble.bot {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 8px;
+            background: var(--modal-bg);
+            border-top: 1px solid var(--border-color);
+            gap: 6px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-dark);
+            border-radius: 6px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: #ff5722;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        <i class="fa-solid fa-fire"></i>
+        <span>Tưng bừng khai trương Kho tài khoản game & Túi Mù Bóc Acc cực hot! (Khuyến mãi nạp lần đầu x2 tiền nạp)</span>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-fire-flame-curved" style="color: #ff3d00;"></i>
+            <span class="fire-text">Shop Túi Mù</span>
+        </div>
+        
+        <div id="userBadge" class="user-status">
+            <i class="fa-solid fa-circle-user"></i> <span id="usernameDisplay">Khách</span>
+        </div>
+
+        <button class="menu-btn" onclick="openSideMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="hero-banner fire-effect-banner">
+            <div class="tag-opening">
+                <i class="fa-solid fa-bolt"></i> KHAI TRƯƠNG SHOP - X2 NẠP ĐẦU
+            </div>
+            <div class="hero-title">
+                BÓC TÚI MÙ ACC<br><span>NẠP LẦN ĐẦU NHẬN x2 SỐ TIỀN</span>
+            </div>
+            <div class="hero-desc">
+                Free Fire · Kho nick bóc túi mù thử vận may ngẫu nhiên. Tự động 100%, nhận acc tức thì.
+            </div>
+            <div class="hero-actions">
+                <button class="btn-action btn-orange" onclick="scrollToBlindBox()">
+                    <i class="fa-solid fa-box-open"></i> BÓC TÚI MÙ NGAY
+                </button>
+                <button class="btn-action btn-dark" onclick="handleRechargeClick()">
+                    Nạp tiền
+                </button>
+            </div>
+        </div>
+
+        <div class="cskh-banner">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+                <b>Hỗ trợ khách hàng (CSKH):</b><br>
+                Discord Admin: <b style="color: #ff3d00;">#obama86</b> | Hotline: 0877259866
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ĐƯA TRÒ BÓC TÚI MÙ LÊN VỊ TRÍ HÀNG ĐẦU (SỐ 1) -->
+        <!-- ========================================== -->
+        <div class="section-header" id="blindBoxSection">
+            <i class="fa-solid fa-box-open" style="color: #ff3d00;"></i> DANH MỤC BÓC TÚI MÙ ACC GAME (HOT NHẤT)
+        </div>
+
+        <div class="blind-box-grid">
+            <div class="box-card">
+                <span class="badge-hot">HOT</span>
+                <i class="fa-solid fa-gift box-icon"></i>
+                <div class="box-name">Túi Mù Sơ Cấp</div>
+                <div class="box-price">39.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(39000, 'Túi Mù Sơ Cấp')">MỞ TÚI MÙ</button>
+            </div>
+            <div class="box-card">
+                <span class="badge-hot">ĐƯỢC MUA NHIỀU</span>
+                <i class="fa-solid fa-box-archive box-icon"></i>
+                <div class="box-name">Túi Mù Trung Cấp</div>
+                <div class="box-price">50.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(50000, 'Túi Mù Trung Cấp')">MỞ TÚI MÙ</button>
+            </div>
+            <div class="box-card">
+                <i class="fa-solid fa-cubes box-icon"></i>
+                <div class="box-name">Túi Mù Cao Cấp</div>
+                <div class="box-price">79.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(79000, 'Túi Mù Cao Cấp')">MỞ TÚI MÙ</button>
+            </div>
+            <div class="box-card">
+                <i class="fa-solid fa-gem box-icon"></i>
+                <div class="box-name">Túi Mù Siêu Cấp</div>
+                <div class="box-price">99.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(99000, 'Túi Mù Siêu Cấp')">MỞ TÚI MÙ</button>
+            </div>
+            <div class="box-card">
+                <i class="fa-solid fa-crown box-icon"></i>
+                <div class="box-name">Túi Mù Huyền Thoại</div>
+                <div class="box-price">120.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(120000, 'Túi Mù Huyền Thoại')">MỞ TÚI MÙ</button>
+            </div>
+            <div class="box-card vip">
+                <span class="badge-vip">SIÊU VIP</span>
+                <i class="fa-solid fa-dragon box-icon"></i>
+                <div class="box-name">Túi Mù Bóc Acc VIP</div>
+                <div class="box-price">200.000đ</div>
+                <button class="btn-open-box" onclick="openBlindBox(200000, 'Túi Mù Bóc Acc VIP')">MỞ TÚI VIP</button>
+            </div>
+        </div>
+
+        <div class="feature-card green" onclick="openQRPayModal()">
+            <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <div class="card-info">
+                <h3>Nạp chuyển khoản ATM</h3>
+                <p>Nội dung nạp chính là Tên Đăng Nhập (Khuyến mãi x2 lần đầu)</p>
+            </div>
+        </div>
+
+        <div class="feature-card purple" onclick="openCardRechargeModal()">
+            <div class="card-icon"><i class="fa-solid fa-credit-card"></i></div>
+            <div class="card-info">
+                <h3>Nạp thẻ cào</h3>
+                <p>Viettel · Mobi · Vina · Garena · Zing (Khuyến mãi x2 lần đầu)</p>
+            </div>
+        </div>
+
+        <!-- CÁC TRÒ CHƠI KHÁC (ĐƯA XUỐNG DƯỚI) -->
+        <div class="section-header" id="wheelSection">
+            <i class="fa-solid fa-arrows-spin"></i> VÒNG QUAY MAY MẮN (10.000đ/Lượt)
+        </div>
+        <div class="minigame-container">
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="280" height="280"></canvas>
+            </div>
+            <button class="btn-spin" onclick="spinWheel()">QUAY NGAY 10K</button>
+        </div>
+
+        <div class="section-header" id="diamondWheelSection">
+            <i class="fa-solid fa-gem"></i> VÒNG QUAY KIM CƯƠNG THỬ VẬN MAY (5.000đ/Lượt)
+        </div>
+        <div class="minigame-container">
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer"></div>
+                <canvas id="diamondWheelCanvas" width="280" height="280"></canvas>
+            </div>
+            <button class="btn-spin" style="background: linear-gradient(135deg, #00c853, #00e676);" onclick="spinDiamondWheel()">QUAY KIM CƯƠNG NGAY</button>
+        </div>
+
+        <div class="section-header">
+            <i class="fa-solid fa-gavel"></i> ĐẬP NIÊU THỬ VẬN MAY (15.000đ/Lượt)
+        </div>
+        <div class="minigame-container">
+            <p style="font-size:12px; color:var(--text-gray); margin-bottom:10px;">Chọn 1 trong 3 niêu đất để đập vỡ phần thưởng VIP ngẫu nhiên!</p>
+            <div class="pots-grid">
+                <div class="pot-item" onclick="playBreakPot(1)"><i class="fa-solid fa-jar"></i><div style="font-size:12px; font-weight:bold; margin-top:5px;">Niêu 1</div></div>
+                <div class="pot-item" onclick="playBreakPot(2)"><i class="fa-solid fa-jar"></i><div style="font-size:12px; font-weight:bold; margin-top:5px;">Niêu 2</div></div>
+                <div class="pot-item" onclick="playBreakPot(3)"><i class="fa-solid fa-jar"></i><div style="font-size:12px; font-weight:bold; margin-top:5px;">Niêu 3</div></div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <i class="fa-solid fa-clone"></i> LẬT THẺ BÀI TÌM ACC VIP (25.000đ/Lượt)
+        </div>
+        <div class="minigame-container">
+            <p style="font-size:12px; color:var(--text-gray); margin-bottom:10px;">Thử vận may lật lá bài ma thuật tìm Tài Khoản VIP!</p>
+            <div class="cards-grid">
+                <div class="flip-card-item" onclick="playFlipCard(1)"><i class="fa-solid fa-shield-halved"></i><br>LÁ #1</div>
+                <div class="flip-card-item" onclick="playFlipCard(2)"><i class="fa-solid fa-shield-halved"></i><br>LÁ #2</div>
+                <div class="flip-card-item" onclick="playFlipCard(3)"><i class="fa-solid fa-shield-halved"></i><br>LÁ #3</div>
+                <div class="flip-card-item" onclick="playFlipCard(4)"><i class="fa-solid fa-shield-halved"></i><br>LÁ #4</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP THÔNG BÁO HỆ THỐNG -->
+    <div id="systemNoticeModal" class="modal-overlay">
+        <div class="modal-card system-popup-card">
+            <div class="system-popup-title" id="systemPopupTitle">Hệ Thống 🚀</div>
+            <div class="system-popup-body" id="systemPopupBody">
+                Thông Báo Shop Hiện Tại Đang Sale Tăng 100% Trúng Acc VIP Lên Đến VIP8
+            </div>
+            <button class="btn-close-1h" id="systemPopupBtn" onclick="nextSystemNoticeStep()">
+                <i class="fa-solid fa-clock"></i> ĐÓNG
+            </button>
+        </div>
+    </div>
+
+    <div class="chat-widget-btn" onclick="toggleChatBox()">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+
+    <div class="chat-box-container" id="chatBoxContainer">
+        <div class="chat-header">
+            <span><i class="fa-solid fa-headset"></i> CSKH & Trợ Lý BOT</span>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <span id="botModeIndicator" style="font-size: 10px; background: #00b14f; padding: 2px 6px; border-radius: 4px;">BOT: BẬT</span>
+                <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="toggleChatBox()"></i>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg-bubble admin">Xin chào! Bạn có thể chat trực tiếp với BOT hoặc Admin.</div>
+        </div>
+        <div style="padding: 4px 8px; background: var(--modal-bg); display: flex; gap: 5px; border-top: 1px solid var(--border-color);">
+            <button class="btn-approve" style="font-size: 11px; padding: 4px 8px;" onclick="triggerForgotPassword()">🔑 Quên mật khẩu</button>
+            <button class="btn-approve" style="font-size: 11px; padding: 4px 8px; background:#e53935;" onclick="toggleBotMode()">🤖 Bật/Tắt BOT</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div id="menuOverlay" class="menu-overlay" onclick="closeSideMenu()"></div>
+    <div id="sideMenu" class="side-menu">
+        <div class="menu-header">
+            <div class="logo">
+                <span class="fire-text">Shop Túi Mù</span>
+            </div>
+            <button class="menu-close-btn" onclick="closeSideMenu()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="menu-items">
+            <div class="menu-item active">TRANG CHỦ</div>
+            <div class="menu-item" onclick="scrollToBlindBox(); closeSideMenu();">BÓC TÚI MÙ</div>
+            <div class="menu-item" onclick="openWithdrawModal(); closeSideMenu();" style="color: #00b14f;"><i class="fa-solid fa-gem"></i> RÚT KIM CƯƠNG</div>
+            <div class="menu-item" id="menuHistoryBtn" style="display: none;" onclick="openHistoryModal(); closeSideMenu();">LỊCH SỬ GIAO DỊCH</div>
+            
+            <div class="menu-item" onclick="toggleThemeMode()" style="color: #ff9800;">
+                <i class="fa-solid fa-circle-half-stroke"></i> Giao diện: <span id="themeModeText">Sáng / Tối</span>
+            </div>
+            <div class="menu-item">ĐIỀU KHOẢN</div>
+        </div>
+
+        <div class="menu-auth-btns" id="menuGuestSection">
+            <button class="btn-menu-login" onclick="openLoginModal()">Đăng nhập</button>
+            <button class="btn-menu-register" onclick="openRegisterModal()">Đăng ký</button>
+        </div>
+
+        <div class="user-menu-section" id="menuUserSection">
+            <div class="user-menu-row" style="cursor: default;">
+                <span style="color: var(--text-gray); font-size: 13px;">Số dư</span>
+                <span class="balance-value" id="userBalanceText">0đ</span>
+            </div>
+            <div class="user-menu-row" style="cursor: default;">
+                <span style="color: var(--text-gray); font-size: 13px;">Kim cương đang có</span>
+                <span class="balance-value" id="userDiamondText" style="color: #00b14f;"><i class="fa-solid fa-gem"></i> 0 KC</span>
+            </div>
+            <div class="user-menu-row" onclick="handleRechargeClick()">
+                <div class="user-menu-row-left"><i class="fa-regular fa-credit-card"></i><span>Nạp tiền</span></div>
+            </div>
+            <div class="user-menu-row" id="adminMenuRow" style="display: none; color: #d97706;" onclick="openAdminModal()">
+                <div class="user-menu-row-left"><i class="fa-solid fa-user-shield"></i><span>Admin: Quản Trị & Kho Acc</span></div>
+            </div>
+            <div class="user-menu-row btn-logout-row" onclick="handleLogout()">
+                <div class="user-menu-row-left"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Đăng xuất</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RÚT KIM CƯƠNG -->
+    <div id="withdrawModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head"><i class="fa-solid fa-gem"></i> RÚT KIM CƯƠNG</div>
+                <button class="close-icon-btn" onclick="closeModal('withdrawModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div style="font-size: 12px; color: var(--text-gray); margin-bottom: 12px;">
+                ⚠️ <b>Lưu ý:</b> Sau khi rút, vui lòng chờ Admin duyệt đơn.
+            </div>
+            <div class="section-label">ID Nhân Vật Game (Free Fire)</div>
+            <input type="text" id="withdrawGameId" class="input-box" placeholder="Nhập ID trong game...">
+            <div class="section-label">Số lượng Kim Cương muốn rút</div>
+            <select id="withdrawDiamondQty" class="input-box">
+                <option value="100">100 Kim Cương (10.000đ)</option>
+                <option value="280">280 Kim Cương (25.000đ)</option>
+                <option value="560">560 Kim Cương (50.000đ)</option>
+                <option value="1150">1150 Kim Cương (100.000đ)</option>
+            </select>
+            <button class="btn-card-submit" style="background: #00c853;" onclick="submitWithdrawDiamond()">Gửi Đơn Rút (Chờ Duyệt)</button>
+        </div>
+    </div>
+
+    <div id="boxResultModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head" id="modalResultHeader"><i class="fa-solid fa-box-open"></i> KẾT QUẢ</div>
+                <button class="close-icon-btn" onclick="closeModal('boxResultModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="result-box">
+                <i id="resultIcon" class="fa-solid fa-gifts"></i>
+                <h3 id="resultTitle" style="color: var(--text-dark); font-size: 18px;">Chúc mừng bạn!</h3>
+                <p id="resultDesc" style="font-size: 13px; color: var(--text-gray); margin-top: 5px;">Bạn đã nhận được kết quả:</p>
+                <div class="acc-info-box" id="accResultText">Tài khoản: acc_game_123</div>
+                <button class="btn-copy" id="btnCopyAcc" onclick="copyAccInfo()"><i class="fa-solid fa-copy"></i> Sao chép tài khoản</button>
+                <button class="btn-card-submit" style="margin-top: 15px;" onclick="closeModal('boxResultModal')">Xác nhận & Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 500px;">
+            <div class="modal-header-nav">
+                <div class="modal-title-head"><i class="fa-solid fa-clock-rotate-left"></i> LỊCH SỬ GIAO DỊCH</div>
+                <button class="close-icon-btn" onclick="closeModal('historyModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="history-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Thời gian</th><th>Tên trò chơi</th><th>Kết quả</th></tr>
+                    </thead>
+                    <tbody id="userHistoryList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rechargeModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head">NẠP TIỀN</div>
+                <button class="close-icon-btn" onclick="closeModal('rechargeModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div style="background: rgba(255, 179, 0, 0.1); border: 1px dashed #ffb300; padding: 10px; border-radius: 8px; font-size: 12px; color: #d97706; margin-bottom: 12px; font-weight: bold; text-align: center;">
+                🔥 KHUYẾN MÃI NẠP LẦN ĐẦU: Nhận ngay x2 số tiền!
+            </div>
+            <div class="recharge-option-box atm" onclick="openQRPayModal()">
+                <div>
+                    <h4 style="font-size:14px; font-weight:bold;">Nạp ATM / Chuyển khoản MBBank</h4>
+                    <p style="font-size:11px; opacity:0.7;">Chuyển tiền với nội dung = Tên đăng nhập</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="recharge-option-box card" onclick="openCardRechargeModal()">
+                <div>
+                    <h4 style="font-size:14px; font-weight:bold;">Nạp thẻ cào</h4>
+                    <p style="font-size:11px; opacity:0.7;">Viettel · Mobifone · Vinaphone · Garena</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="cardRechargeModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head"><i class="fa-solid fa-arrow-left" style="cursor:pointer;" onclick="openModal('rechargeModal'); closeModal('cardRechargeModal');"></i> NẠP THẺ CÀO</div>
+                <button class="close-icon-btn" onclick="closeModal('cardRechargeModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="section-label">Nhà mạng</div>
+            <div class="carrier-grid">
+                <div class="carrier-item selected" onclick="selectCarrier(this, 'Viettel')">Viettel</div>
+                <div class="carrier-item" onclick="selectCarrier(this, 'Mobifone')">Mobifone</div>
+                <div class="carrier-item" onclick="selectCarrier(this, 'Vinaphone')">Vinaphone</div>
+                <div class="carrier-item" onclick="selectCarrier(this, 'Garena')">Garena</div>
+                <div class="carrier-item" onclick="selectCarrier(this, 'Zing')">Zing</div>
+            </div>
+            <div class="section-label">Mệnh giá</div>
+            <div class="price-grid">
+                <div class="price-item selected" onclick="selectPrice(this, 10000)"><div class="price-value">10.000đ</div></div>
+                <div class="price-item" onclick="selectPrice(this, 20000)"><div class="price-value">20.000đ</div></div>
+                <div class="price-item" onclick="selectPrice(this, 50000)"><div class="price-value">50.000đ</div></div>
+                <div class="price-item" onclick="selectPrice(this, 100000)"><div class="price-value">100.000đ</div></div>
+            </div>
+            <div class="section-label">Số seri</div>
+            <input type="text" id="cardSeri" class="input-box" placeholder="Nhập số seri thẻ...">
+            <div class="section-label">Mã thẻ</div>
+            <input type="text" id="cardPin" class="input-box" placeholder="Nhập mã thẻ cào...">
+            <button class="btn-card-submit" onclick="submitCardRecharge()">Nạp thẻ</button>
+        </div>
+    </div>
+
+    <div id="qrPayModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head">NẠP TỰ ĐỘNG MBBANK</div>
+                <button class="close-icon-btn" onclick="closeModal('qrPayModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="bank-card-container">
+                <img id="qrImage" src="" class="qr-code-img" alt="Mã QR MBBank">
+                <div style="font-size:12px;">
+                    <div style="color:var(--text-gray)">Ngân hàng: <b>MBBank</b></div>
+                    <div style="color:var(--text-gray)">STK: <b style="color:#d97706">20635566778899</b></div>
+                    <div style="color:var(--text-gray)">Chủ TK: <b>KHA TUAN ANH</b></div>
+                </div>
+            </div>
+            <div class="section-label">Nội dung chuyển khoản</div>
+            <div style="background: rgba(255, 179, 0, 0.1); border: 1px solid #ffe082; padding: 10px; border-radius: 8px; font-weight: 800; color: #d97706; text-align: center; font-size: 16px; margin-bottom: 10px;" id="transferCode">USERNAME</div>
+            <button class="btn-card-submit" style="background:#00c853;" onclick="submitQRPay()">Tôi đã chuyển khoản</button>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal-overlay">
+        <div class="modal-card" style="max-width: 600px;">
+            <div class="modal-header-nav">
+                <div class="modal-title-head"><i class="fa-solid fa-user-shield"></i> PANEL ADMIN QUẢN TRỊ</div>
+                <button class="close-icon-btn" onclick="closeModal('adminModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="admin-section">
+                <div style="font-weight:bold; font-size:14px; color:#d97706; margin-bottom:8px;">
+                    <i class="fa-solid fa-gem"></i> Duyệt Đơn Rút Kim Cương Của Khách
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Khách hàng</th><th>ID Game</th><th>Số KC</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="adminWithdrawList">
+                        <tr><td colspan="4" style="text-align:center;">Không có đơn rút nào đang chờ.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="admin-section">
+                <div style="font-weight:bold; font-size:14px; color:#d97706; margin-bottom:8px;">
+                    <i class="fa-solid fa-headset"></i> Quản Lý Tin Nhắn CSKH & Yêu Cầu Quên Mật Khẩu
+                </div>
+                <select id="adminChatUserSelect" class="input-box" style="margin-bottom:8px;" onchange="loadAdminChatWithUser()">
+                    <option value="">-- Chọn khách hàng để xem chat --</option>
+                </select>
+                <div id="adminChatHistory" style="height: 120px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 8px; overflow-y: auto; font-size: 12px; margin-bottom: 8px;">
+                    <i style="color:var(--text-gray);">Hãy chọn khách hàng bên trên...</i>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="adminReplyInput" class="input-box" style="margin-bottom:0;" placeholder="Trả lời khách...">
+                    <button class="btn-approve" style="white-space:nowrap;" onclick="adminSendReply()">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head">ĐĂNG NHẬP</div>
+                <button class="close-icon-btn" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="loginUsername" class="input-box" placeholder="Tên đăng nhập..." required autocomplete="off">
+                <input type="password" id="loginPassword" class="input-box" placeholder="Mật khẩu..." required autocomplete="off">
+                <button type="submit" class="btn-card-submit">Đăng nhập</button>
+            </form>
+            <div style="text-align: right; margin-top: 8px;">
+                <a href="javascript:void(0)" onclick="closeModal('loginModal'); toggleChatBox(); triggerForgotPassword();" style="font-size: 12px; color: #ff5722; font-weight: bold;">Quên mật khẩu? Bấm vào đây</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header-nav">
+                <div class="modal-title-head">ĐĂNG KÝ TÀI KHOẢN MỚI</div>
+                <button class="close-icon-btn" onclick="closeModal('registerModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <input type="text" id="regUsername" class="input-box" placeholder="Nhập tên đăng nhập..." required autocomplete="off">
+                <input type="password" id="regPassword" class="input-box" placeholder="Nhập mật khẩu..." required autocomplete="off">
+                <button type="submit" class="btn-card-submit">Tạo tài khoản</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let isLoggedIn = false;
+        let currentUser = "";
+        let userBalance = 0;
+        let userDiamonds = 0;
+        let botEnabled = true;
+
+        let selectedCarrier = "Viettel";
+        let selectedAmount = 10000;
+
+        let clientIP = "IP_" + Math.random().toString(36).substring(2, 9);
+        let adminLockedIP = localStorage.getItem('admin_locked_ip') || null;
+
+        let usersDatabase = {
+            "Admin909": { balance: 5000000, diamonds: 10000, locked: false, history: [], password: "160489" },
+            "khachhang1": { balance: 100000, diamonds: 200, locked: false, history: [], password: "123" }
+        };
+
+        let pendingWithdraws = [];
+        let chatDatabase = {
+            "khachhang1": [{ sender: "admin", text: "Xin chào! Shop có thể giúp gì cho bạn hôm nay?" }]
+        };
+
+        let noticeStep = 1;
+        window.addEventListener('DOMContentLoaded', () => {
+            showSystemNoticeStep1();
+            openModal('systemNoticeModal');
+            loadThemeMode();
+            drawWheel();
+            drawDiamondWheel();
+        });
+
+        function showSystemNoticeStep1() {
+            noticeStep = 1;
+            document.getElementById('systemPopupTitle').innerText = "Hệ Thống 🚀";
+            document.getElementById('systemPopupBody').innerText = "Thông Báo Shop Hiện Tại Đang Sale Tăng 100% Trúng Acc VIP Lên Đến VIP8";
+            document.getElementById('systemPopupBtn').innerHTML = `<i class="fa-solid fa-clock"></i> ĐÓNG`;
+        }
+
+        function showSystemNoticeStep2() {
+            noticeStep = 2;
+            document.getElementById('systemPopupTitle').innerText = "Hệ Thống 🛡️";
+            document.getElementById('systemPopupBody').innerText = "Chúc Bạn May Mắn, Shop Tự Tin Uy Tín Vì Đã Được Các Youtuber Giới Thiệu Chắc Chắn Không Có Vụ Scam, Bạn Yên Tâm Sử Dụng Nhé!";
+            document.getElementById('systemPopupBtn').innerHTML = `<i class="fa-solid fa-check"></i> ĐÃ HIỂU & TIẾP TỤC`;
+        }
+
+        function nextSystemNoticeStep() {
+            if (noticeStep === 1) { showSystemNoticeStep2(); } else { closeModal('systemNoticeModal'); }
+        }
+
+        function toggleThemeMode() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            if (current === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                localStorage.setItem('shop_theme', 'light');
+                document.getElementById('themeModeText').innerText = "Sáng";
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('shop_theme', 'dark');
+                document.getElementById('themeModeText').innerText = "Tối";
+            }
+        }
+
+        function loadThemeMode() {
+            const saved = localStorage.getItem('shop_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+            if(document.getElementById('themeModeText')) {
+                document.getElementById('themeModeText').innerText = saved === 'dark' ? "Tối" : "Sáng";
+            }
+        }
+
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const wheelSlices = [
+            { label: "Trượt 0đ", color: "#e53935" },
+            { label: "Acc VIP 8", color: "#ffb300" },
+            { label: "Thưởng 20k", color: "#00c853" },
+            { label: "Trượt", color: "#d32f2f" },
+            { label: "Thưởng 50k", color: "#1e88e5" },
+            { label: "Acc VIP 1", color: "#8e24aa" }
+        ];
+
+        function drawWheel() {
+            if (!wheelCanvas) return;
+            const ctx = wheelCanvas.getContext('2d');
+            const numSlices = wheelSlices.length;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+            const radius = wheelCanvas.width / 2;
+
+            ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+            for (let i = 0; i < numSlices; i++) {
+                const angle = i * sliceAngle;
+                ctx.beginPath(); 
+                ctx.fillStyle = wheelSlices[i].color;
+                ctx.moveTo(radius, radius); 
+                ctx.arc(radius, radius, radius, angle, angle + sliceAngle);
+                ctx.lineTo(radius, radius); 
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                
+                let fontSize = 12;
+                if (wheelSlices[i].label.length > 8) fontSize = 10;
+                ctx.font = `bold ${fontSize}px sans-serif`;
+                ctx.fillText(wheelSlices[i].label, radius - 15, 4);
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            if (!isLoggedIn) { alert("Vui lòng đăng nhập!"); openRegisterModal(); return; }
+            if (userBalance < 10000) { alert("Không đủ số dư!"); openModal('rechargeModal'); return; }
+            userBalance -= 10000; updateUserUI();
+            alert("Quay vòng quay may mắn thành công!");
+        }
+
+        const diamondWheelCanvas = document.getElementById('diamondWheelCanvas');
+        const diamondSlices = [
+            { label: "10 Kim Cương", color: "#00c853" },
+            { label: "100 Kim Cương", color: "#ffb300" },
+            { label: "500 KC VIP", color: "#e53935" },
+            { label: "20 Kim Cương", color: "#1e88e5" },
+            { label: "50 Kim Cương", color: "#8e24aa" },
+            { label: "Trượt KC", color: "#607d8b" }
+        ];
+
+        function drawDiamondWheel() {
+            if (!diamondWheelCanvas) return;
+            const ctx = diamondWheelCanvas.getContext('2d');
+            const numSlices = diamondSlices.length;
+            const sliceAngle = (2 * Math.PI) / numSlices;
+            const radius = diamondWheelCanvas.width / 2;
+
+            ctx.clearRect(0, 0, diamondWheelCanvas.width, diamondWheelCanvas.height);
+            for (let i = 0; i < numSlices; i++) {
+                const angle = i * sliceAngle;
+                ctx.beginPath(); 
+                ctx.fillStyle = diamondSlices[i].color;
+                ctx.moveTo(radius, radius); 
+                ctx.arc(radius, radius, radius, angle, angle + sliceAngle);
+                ctx.lineTo(radius, radius); 
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                
+                let fontSize = 11;
+                ctx.font = `bold ${fontSize}px sans-serif`;
+                ctx.fillText(diamondSlices[i].label, radius - 15, 4);
+                ctx.restore();
+            }
+        }
+
+        function spinDiamondWheel() {
+            if (!isLoggedIn) { alert("Vui lòng đăng nhập!"); openRegisterModal(); return; }
+            if (userBalance < 5000) { alert("Không đủ số dư!"); openModal('rechargeModal'); return; }
+            userBalance -= 5000; userDiamonds += 100; updateUserUI();
+            alert("Quay vòng quay kim cương trúng 100 Kim Cương!");
+        }
+
+        function toggleChatBox() {
+            const chatBox = document.getElementById('chatBoxContainer');
+            if (chatBox.style.display === 'flex') {
+                chatBox.style.display = 'none';
+            } else {
+                chatBox.style.display = 'flex';
+                renderUserChatMessages();
+            }
+        }
+
+        function toggleBotMode() {
+            botEnabled = !botEnabled;
+            const indicator = document.getElementById('botModeIndicator');
+            if (botEnabled) {
+                indicator.innerText = "BOT: BẬT";
+                indicator.style.background = "#00b14f";
+                alert("Đã BẬT BOT trả lời tự động.");
+            } else {
+                indicator.innerText = "BOT: TẮT";
+                indicator.style.background = "#e53935";
+                alert("Đã TẮT BOT. Admin sẽ trực tiếp xử lý.");
+            }
+        }
+
+        function triggerForgotPassword() {
+            const chatUser = isLoggedIn ? currentUser : "Khách";
+            if (!chatDatabase[chatUser]) chatDatabase[chatUser] = [];
+            chatDatabase[chatUser].push({ sender: "user", text: "Quên mật khẩu" });
+            renderUserChatMessages();
+
+            setTimeout(() => {
+                chatDatabase[chatUser].push({ 
+                    sender: "admin", 
+                    text: "Admin đã nhận được tiêu đề [Quên mật khẩu] của bạn! Vui lòng liên hệ Discord #obama86 của Admin để được cấp lại mật khẩu ngay." 
+                });
+                renderUserChatMessages();
+            }, 600);
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const msgText = input.value.trim();
+            if (!msgText) return;
+
+            const chatUser = isLoggedIn ? currentUser : "Khách";
+            if (!chatDatabase[chatUser]) chatDatabase[chatUser] = [];
+
+            chatDatabase[chatUser].push({ sender: "user", text: msgText });
+            input.value = "";
+            renderUserChatMessages();
+
+            if (botEnabled) {
+                setTimeout(() => {
+                    let botReply = "Bot Của Shop Không Thể Xử Lý Được, Chỉ Có Admin Mới Có Thể Xử Lý Xin Đợi Admin Online Để Trả Lời Bạn Hoặc Bạn Hãy Liên Hệ DISCORD #obama86 Của Admin Nhé!";
+                    const lower = msgText.toLowerCase();
+                    if (lower.includes("nap tien") || lower.includes("the cao") || lower.includes("atm")) {
+                        botReply = "Bạn có thể nạp tiền tự động qua mục Nạp Thẻ Cào hoặc Chuyển Khoản ATM trên website. Khuyến mãi x2 nạp lần đầu!";
+                    } else if (lower.includes("rut kim cương") || lower.includes("kc")) {
+                        botReply = "Để rút kim cương, bạn hãy vào menu chọn Rút Kim Cương, điền ID game và gửi đơn cho Admin duyệt nhé!";
+                    }
+                    chatDatabase[chatUser].push({ sender: "bot", text: botReply });
+                    renderUserChatMessages();
+                }, 800);
+            }
+        }
+
+        function renderUserChatMessages() {
+            const chatUser = isLoggedIn ? currentUser : "Khách";
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = "";
+
+            const history = chatDatabase[chatUser] || [{ sender: "admin", text: "Xin chào! Shop có thể giúp gì cho bạn hôm nay?" }];
+            history.forEach(m => {
+                const div = document.createElement('div');
+                div.className = `msg-bubble ${m.sender}`;
+                div.innerText = m.text;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function loadAdminChatUsersSelect() {
+            const select = document.getElementById('adminChatUserSelect');
+            select.innerHTML = `<option value="">-- Chọn khách hàng để xem chat --</option>`;
+            for (let u in chatDatabase) {
+                const opt = document.createElement('option');
+                opt.value = u;
+                opt.innerText = u;
+                select.appendChild(opt);
+            }
+        }
+
+        function loadAdminChatWithUser() {
+            const u = document.getElementById('adminChatUserSelect').value;
+            const container = document.getElementById('adminChatHistory');
+            if (!u || !chatDatabase[u]) {
+                container.innerHTML = `<i style="color:var(--text-gray);">Hãy chọn khách hàng...</i>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            chatDatabase[u].forEach(m => {
+                const div = document.createElement('div');
+                div.style.marginBottom = "4px";
+                div.innerHTML = `<b>${m.sender === 'admin' ? '<span style="color:#ff5722;">Admin</span>' : u}:</b> ${m.text}`;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function adminSendReply() {
+            const u = document.getElementById('adminChatUserSelect').value;
+            const input = document.getElementById('adminReplyInput');
+            const text = input.value.trim();
+
+            if (!u) { alert("Vui lòng chọn khách hàng!"); return; }
+            if (!text) return;
+
+            if (!chatDatabase[u]) chatDatabase[u] = [];
+            chatDatabase[u].push({ sender: "admin", text: text });
+
+            input.value = "";
+            loadAdminChatWithUser();
+            renderUserChatMessages();
+        }
+
+        function submitWithdrawDiamond() {
+            const gameId = document.getElementById('withdrawGameId').value.trim();
+            const qty = parseInt(document.getElementById('withdrawDiamondQty').value);
+
+            if (!gameId) { alert("Vui lòng nhập ID nhân vật game!"); return; }
+            if (userDiamonds < qty) { alert(`Không đủ Kim Cương! Bạn đang có ${userDiamonds} KC.`); return; }
+
+            userDiamonds -= qty;
+            usersDatabase[currentUser].diamonds = userDiamonds;
+            updateUserUI();
+
+            pendingWithdraws.push({
+                id: Date.now(),
+                user: currentUser,
+                gameId: gameId,
+                qty: qty
+            });
+
+            closeModal('withdrawModal');
+            alert(`🎉 Đã tạo đơn rút ${qty} Kim Cương thành công! Vui lòng đợi Admin duyệt đơn.`);
+            renderAdminWithdrawList();
+        }
+
+        function renderAdminWithdrawList() {
+            const tbody = document.getElementById('adminWithdrawList');
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            if (pendingWithdraws.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Không có đơn rút nào đang chờ.</td></tr>`;
+                return;
+            }
+
+            pendingWithdraws.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${item.user}</b></td>
+                    <td>${item.gameId}</td>
+                    <td>${item.qty} KC</td>
+                    <td><button class="btn-approve" onclick="approveWithdraw(${index})">Duyệt</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function approveWithdraw(index) {
+            const item = pendingWithdraws[index];
+            pendingWithdraws.splice(index, 1);
+            renderAdminWithdrawList();
+            alert(`Đã duyệt thành công đơn rút kim cương cho khách ${item.user}!`);
+        }
+
+        function scrollToBlindBox() { document.getElementById('blindBoxSection').scrollIntoView({ behavior: 'smooth' }); }
+        function openSideMenu() { document.getElementById('sideMenu').classList.add('active'); document.getElementById('menuOverlay').style.display = 'block'; }
+        function closeSideMenu() { document.getElementById('sideMenu').classList.remove('active'); document.getElementById('menuOverlay').style.display = 'none'; }
+        function openModal(id) { closeSideMenu(); document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function openLoginModal() { openModal('loginModal'); }
+        function openRegisterModal() { openModal('registerModal'); }
+        function openWithdrawModal() {
+            if (!isLoggedIn) { alert("Vui lòng đăng nhập!"); openRegisterModal(); return; }
+            openModal('withdrawModal');
+        }
+
+        function handleRechargeClick() {
+            if (!isLoggedIn) { alert("Vui lòng đăng nhập!"); openRegisterModal(); } else { openModal('rechargeModal'); }
+        }
+        function openCardRechargeModal() { closeModal('rechargeModal'); openModal('cardRechargeModal'); }
+        function openQRPayModal() {
+            closeModal('rechargeModal');
+            document.getElementById('transferCode').innerText = currentUser;
+            document.getElementById('qrImage').src = `https://img.vietqr.io/image/MB-20635566778899-compact.png?addInfo=${encodeURIComponent(currentUser)}&accountName=KHA%20TUAN%20ANH`;
+            openModal('qrPayModal');
+        }
+
+        function playBreakPot(id) { alert("Đập niêu thành công!"); }
+        function playFlipCard(id) { alert("Lật thẻ thành công!"); }
+
+        function openBlindBox(price, title) {
+            if (!isLoggedIn) { alert("Vui lòng đăng nhập!"); openRegisterModal(); return; }
+            if (userBalance < price) { alert("Không đủ tiền!"); openModal('rechargeModal'); return; }
+            userBalance -= price; updateUserUI();
+            
+            // Kích hoạt pháo hoa chúc mừng mở túi mù thành công
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById('accResultText').innerText = "TK: ff_" + Math.floor(Math.random()*89999+10000) + " | MK: pass123";
+            openModal('boxResultModal');
+        }
+
+        function copyAccInfo() { alert("Đã sao chép!"); }
+        function openHistoryModal() { openModal('historyModal'); }
+        function selectCarrier(el, c) { document.querySelectorAll('.carrier-item').forEach(i => i.classList.remove('selected')); el.classList.add('selected'); selectedCarrier = c; }
+        function selectPrice(el, p) { document.querySelectorAll('.price-item').forEach(i => i.classList.remove('selected')); el.classList.add('selected'); selectedAmount = p; }
+        function submitCardRecharge() { alert("Gửi thẻ thành công, chờ duyệt!"); closeModal('cardRechargeModal'); }
+        function submitQRPay() { userBalance += 50000; updateUserUI(); closeModal('qrPayModal'); alert("Cộng 50k thành công!"); }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const u = document.getElementById('regUsername').value.trim();
+            const p = document.getElementById('regPassword').value.trim();
+            if (usersDatabase[u]) { alert("Tài khoản đã tồn tại!"); return; }
+            usersDatabase[u] = { balance: 0, diamonds: 0, locked: false, history: [], password: p };
+            chatDatabase[u] = [{ sender: "admin", text: "Xin chào! Chào mừng bạn đến với shop." }];
+            alert("Đăng ký thành công!");
+            closeModal('registerModal');
+            loginUser(u);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value.trim();
+
+            if (u === "Admin909") {
+                if (adminLockedIP && adminLockedIP !== clientIP) {
+                    alert("⚠️ CẢNH BÁO BẢO MẬT: Phát hiện IP lạ cố gắng truy cập tài khoản Admin909! IP của bạn đã bị CHẶN vĩnh viễn khỏi website.");
+                    document.body.innerHTML = "<h1 style='color:red; text-align:center; margin-top:20vh;'>403 - ACCESS DENIED (IP BLOCKED)</h1>";
+                    return;
+                }
+                if (!adminLockedIP) {
+                    adminLockedIP = clientIP;
+                    localStorage.setItem('admin_locked_ip', clientIP);
+                }
+            }
+
+            if (!usersDatabase[u]) { alert("Tài khoản không tồn tại!"); return; }
+            if (usersDatabase[u].password !== p) { alert("Mật khẩu không chính xác!"); return; }
+
+            alert("Đăng nhập thành công!");
+            closeModal('loginModal');
+            loginUser(u);
+        }
+
+        function loginUser(u) {
+            isLoggedIn = true;
+            currentUser = u;
+            userBalance = usersDatabase[u].balance;
+            userDiamonds = usersDatabase[u].diamonds;
+            updateUserUI();
+        }
+
+        function handleLogout() {
+            isLoggedIn = false; currentUser = ""; userBalance = 0; userDiamonds = 0;
+            updateUserUI();
+            alert("Đã đăng xuất.");
+        }
+
+        function updateUserUI() {
+            document.getElementById('usernameDisplay').innerText = currentUser;
+            document.getElementById('userBadge').style.display = 'flex';
+            document.getElementById('menuGuestSection').style.display = 'none';
+            document.getElementById('menuUserSection').style.display = 'flex';
+            document.getElementById('menuHistoryBtn').style.display = 'block';
+            document.getElementById('userBalanceText').innerText = userBalance.toLocaleString('vi-VN') + "đ";
+            document.getElementById('userDiamondText').innerHTML = `<i class="fa-solid fa-gem"></i> ${userDiamonds} KC`;
+
+            if (currentUser === "Admin909") {
+                document.getElementById('adminMenuRow').style.display = 'flex';
+                loadAdminChatUsersSelect();
+                renderAdminWithdrawList();
+            }
+        }
+
+        function openAdminModal() { openModal('adminModal'); }
+    </script>
+</body>
+</html>
